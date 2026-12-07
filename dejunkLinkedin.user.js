@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         Dejunk Linkedin
 // @namespace    https://github.com/smkapilgupta/siteBlocker2
-// @version      1.0.3
+// @version      1.0.4
 // @description  Script to block feed on Linkedin
 // @author       Kapil Gupta <smkapilgupta@gmail.com>
-// @match        *://*.linkedin.com/feed/*
+// @match        *://*.linkedin.com/*
 // @run-at       document-start
 // @grant        window.onurlchange
 // @grant        GM_addStyle
@@ -27,10 +27,24 @@ function obliterateNode(node){
 }
 
 function udpateRecords(records){
-  document.querySelectorAll("div").forEach(node=>{
-    if (node.getAttribute("data-testid") === "mainFeed")
-      setTimeout(()=>obliterateNode(node),0)
-  })
+  // Highlight paragraphs containing "Viewed" or "Saved" in red.
+  document.querySelectorAll("p").forEach(node => {
+      if (/\b(viewed|saved)\b/i.test(node.textContent || "")) {
+          if (
+              node.style.getPropertyValue("color") !== "red" ||
+              node.style.getPropertyPriority("color") !== "important"
+          ) {
+              node.style.setProperty("color", "red", "important");
+          }
+      }
+  });
+  //Remove linkedin feed
+  if(window.location.href.includes("linkedin.com/feed") ){
+    document.querySelectorAll("div").forEach(node=>{
+      if (node.getAttribute("data-testid") === "mainFeed")
+        setTimeout(()=>obliterateNode(node),0)
+    })
+  }
 }
 
 const mutationObserver=new MutationObserver(udpateRecords)
