@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dejunk Linkedin
 // @namespace    https://github.com/smkapilgupta/siteBlocker2
-// @version      1.0.4
+// @version      1.0.5
 // @description  Script to block feed on Linkedin
 // @author       Kapil Gupta <smkapilgupta@gmail.com>
 // @match        *://*.linkedin.com/*
@@ -29,7 +29,7 @@ function obliterateNode(node){
 function udpateRecords(records){
   // Highlight paragraphs containing "Viewed" or "Saved" in red.
   document.querySelectorAll("p").forEach(node => {
-      if (/\b(viewed|saved)\b/i.test(node.textContent || "")) {
+      if (/\b(viewed|saved|applied)\b/i.test(node.textContent || "")) {
           if (
               node.style.getPropertyValue("color") !== "red" ||
               node.style.getPropertyPriority("color") !== "important"
